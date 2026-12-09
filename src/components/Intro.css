@@ -1,0 +1,117 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  /* nothing behind the SVG: the website must show through the letters */
+  background: transparent;
+}
+
+.splash-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- The word (used for both the red text and the hole) ---------- */
+.splash-text {
+  font-family: var(--font-main, "Barlow", "Arial Black", sans-serif);
+  font-size: min(15vw, 30vh);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.splash-hole {
+  fill: #000;
+}
+
+.splash-red {
+  fill: var(--brick-red, #c1121f);
+  stroke: var(--brick-red, #c1121f);
+  stroke-width: 1px;
+  opacity: 0;
+  animation: splash-red-in 0.8s ease 0.1s forwards;
+}
+
+@keyframes splash-red-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Loading bar + caption ---------- */
+.splash-meta {
+  position: absolute;
+  left: 50%;
+  bottom: 12vh;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  color: var(--molten-lava, #780000);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  letter-spacing: 4px;
+  transition: opacity 0.4s ease;
+}
+
+.splash-bar {
+  width: min(240px, 60vw);
+  height: 2px;
+  background: rgba(120, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.splash-bar em {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--brick-red, #c1121f);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splash-fill 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes splash-fill {
+  to { transform: scaleX(1); }
+}
+
+/* ---------- Stage 2: red disappears, site visible only through the letters ---------- */
+.splash.knock .splash-red,
+.splash.zoom .splash-red {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.splash.knock .splash-meta,
+.splash.zoom .splash-meta {
+  opacity: 0;
+}
+
+/* ---------- Stage 3: whole word zooms until the website fills the screen ---------- */
+.splash.zoom {
+  pointer-events: none;
+}
+
+.splash.zoom .splash-text {
+  transform: scale(70);
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.9, 0.4);
+}
+
+/* last moment: dissolve whatever beige is left so the finish is clean */
+.splash.zoom .splash-svg {
+  animation: splash-clear 0.45s ease 1.2s forwards;
+}
+
+@keyframes splash-clear {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+}
