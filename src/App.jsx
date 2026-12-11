@@ -62,7 +62,7 @@ const certificates = [
   },
   {
     type: "INTERNSHIP",
-    title: "Frontend Developer Intern",
+    title: "AI Automation Engineer Intern",
     issuer: "iSpark Learning Solutions",
     image: `${import.meta.env.BASE_URL}certificates/ispark-internship.jpg`,
     url: "https://drive.google.com/file/d/14Xzapg_Q01NH2swGoRfbt-SV4ZcKijRk/view?usp=drive_link",
@@ -88,7 +88,7 @@ const projects = [
     number: "03",
     name: "Enterprise AI Agent",
     description:
-      "Frontend tools for an agent, including dashboard, chat, memory, analytics and settings modules.",
+      "A web interface for an AI automation agent with dashboard, chat, persistent memory, analytics and settings modules.",
     tech: ["HTML", "CSS", "JavaScript", "Flask", "Ollama"],
   },
 ];
@@ -250,7 +250,7 @@ function App() {
 
             <p>
               My interests include Java development, frontend engineering,
-              database management and frontend development. I enjoy understanding how
+              database management and AI automation. I enjoy understanding how
               applications work behind the scenes and building interfaces that
               make technology easier to use.
             </p>
