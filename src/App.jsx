@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import "./extras.css"; // keep AFTER App.css
+import "./retro.css"; // retro arcade theme, keep LAST
 import Intro from "./components/Intro";
-import KolamField from "./components/KolamField";
+import RetroField from "./components/RetroField";
 import SkillOrbit from "./components/SkillOrbit";
 
 // used = where the skill appears in your work ("" = nothing shown; fill it in)
@@ -132,8 +133,8 @@ function App() {
     <main className={`universe ${ready ? "ready" : ""}`}>
       <Intro onOpen={() => setReady(true)} />
 
-      {/* Interactive Kolam background */}
-      <KolamField />
+      {/* Interactive background */}
+      <RetroField />
 
       {/* Navigation */}
       <header className="topbar">
