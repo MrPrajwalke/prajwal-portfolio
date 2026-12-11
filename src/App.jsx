@@ -88,7 +88,7 @@ const projects = [
     number: "03",
     name: "Enterprise AI Agent",
     description:
-      "A web interface for an AI automation agent with dashboard, chat, persistent memory, analytics and settings modules.",
+      "Frontend tools for an agent, including dashboard, chat, memory, analytics and settings modules.",
     tech: ["HTML", "CSS", "JavaScript", "Flask", "Ollama"],
   },
 ];
@@ -250,7 +250,7 @@ function App() {
 
             <p>
               My interests include Java development, frontend engineering,
-              database management and AI automation. I enjoy understanding how
+              database management. I enjoy understanding how
               applications work behind the scenes and building interfaces that
               make technology easier to use.
             </p>
