@@ -48,22 +48,22 @@ const certificates = [
   {
     type: "CERTIFICATION",
     title: "Prompt Engineering and Programming with OpenAI",
-    issuer: "Columbia University",
-    image: "/certificates/openai-columbia.jpg",
+    issuer: "Columbia+",
+    image: `${import.meta.env.BASE_URL}certificates/openai-columbia.jpg`,
     url: "https://drive.google.com/file/d/1uYIwrtYq7tn107kIfdrOSnXSwYLZEnkA/view?usp=drive_link",
   },
   {
     type: "CERTIFICATION",
     title: "AWS Cloud Computing and Stacking",
     issuer: "BIT",
-    image: "/certificates/aws-bit.jpg",
+    image: `${import.meta.env.BASE_URL}certificates/aws-bit.jpg`,
     url: "https://drive.google.com/file/d/1n4QRY1o6OJuFy-TJ1Orb1HcUCAp2gKBf/view?usp=drive_link",
   },
   {
     type: "INTERNSHIP",
     title: "AI Automation Engineer Intern",
     issuer: "iSpark Learning Solutions",
-    image: "/certificates/ispark-internship.jpg",
+    image: `${import.meta.env.BASE_URL}certificates/ispark-internship.jpg`,
     url: "https://drive.google.com/file/d/14Xzapg_Q01NH2swGoRfbt-SV4ZcKijRk/view?usp=drive_link",
   },
 ];
@@ -262,7 +262,7 @@ function App() {
 
           <div className="about-stats">
             <div className="stat-card">
-              <strong>8.12</strong>
+              <strong>8.07</strong>
               <span>ACADEMIC CGPA</span>
             </div>
 
@@ -426,7 +426,7 @@ function App() {
             <span>2022 — 2026</span>
             <h3>B.E. Information Science & Engineering</h3>
             <p>Bangalore Institute of Technology</p>
-            <strong>CGPA: 8.12</strong>
+            <strong>CGPA: 8.07</strong>
           </article>
 
           <article className="education-card">
