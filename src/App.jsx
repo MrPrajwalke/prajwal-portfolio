@@ -323,7 +323,7 @@ function App() {
 
             <div>
               <span className="experience-type">INTERNSHIP</span>
-              <h3>Frontend Developer Intern</h3>
+              <h3>AI Automation Engineer Intern</h3>
               <h4>iSpark Learning Solutions</h4>
 
               <p>
