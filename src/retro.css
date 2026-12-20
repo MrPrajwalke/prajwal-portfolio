@@ -158,18 +158,21 @@ html[data-retro] .eyebrow {
   color: var(--accent-2);
 }
 
+/* The name is set in a readable display sans rather than the pixel face:
+   pixel type smears at heading size and the offset shadow made it worse. */
 html[data-retro] .portfolio-hero h1 {
-  font-family: var(--font-pixel);
-  font-size: clamp(32px, 4.6vw, 62px);
-  line-height: 1.25;
-  letter-spacing: 0;
+  font-family: "Barlow", sans-serif;
+  font-weight: 900;
+  font-size: clamp(58px, 8.4vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  text-shadow: 4px 4px 0 var(--accent);
+  text-shadow: none;
 }
 
 html[data-retro] .portfolio-hero h1 span {
   color: var(--accent);
-  text-shadow: 4px 4px 0 var(--ink);
+  text-shadow: none;
 }
 
 html[data-retro] .hero-description {
@@ -831,10 +834,6 @@ html[data-retro="1"] .footer::before {
 }
 
 /* 2: LCD — everything sits flat on the green, no glow */
-html[data-retro="2"] .portfolio-hero h1 {
-  text-shadow: 3px 3px 0 rgba(20, 36, 13, 0.35);
-}
-
 html[data-retro="2"] .explore-button,
 html[data-retro="2"] .cert-link {
   background: var(--ink);
@@ -847,14 +846,6 @@ html[data-retro="3"] .explore-button {
   background: var(--accent);
   border-color: var(--ink);
   color: #fffaf0;
-}
-
-html[data-retro="3"] .portfolio-hero h1 {
-  text-shadow: 5px 5px 0 rgba(193, 18, 31, 0.22);
-}
-
-html[data-retro="3"] .portfolio-hero h1 span {
-  text-shadow: 5px 5px 0 rgba(25, 21, 16, 0.2);
 }
 
 html[data-retro="3"] .portfolio-section::after,
@@ -877,7 +868,7 @@ html[data-retro="3"] .footer::before {
   }
 
   html[data-retro] .portfolio-hero h1 {
-    font-size: clamp(26px, 7vw, 40px);
+    font-size: clamp(48px, 13vw, 96px);
   }
 
   html[data-retro] .section-heading h2 {
