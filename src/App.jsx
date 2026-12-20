@@ -91,6 +91,14 @@ const projects = [
       "Frontend tools for an agent, including dashboard, chat, memory, analytics and settings modules.",
     tech: ["HTML", "CSS", "JavaScript", "Flask", "Ollama"],
   },
+  {
+    number: "04",
+    name: "QueueTix",
+    description:
+      "A ticket booking app with a virtual waiting room: visitors join a line and are let in at a controlled rate, then hold a seat for five minutes before confirming, so two people can never book the same seat.",
+    tech: ["Java", "Spring Boot", "PostgreSQL", "Redis", "React", "Docker"],
+    link: "https://github.com/MrPrajwalke/queuetix",
+  },
 ];
 
 function App() {
@@ -268,7 +276,7 @@ function App() {
             </div>
 
             <div className="stat-card">
-              <strong>03</strong>
+              <strong>04</strong>
               <span>PROJECTS</span>
             </div>
 
@@ -359,7 +367,18 @@ function App() {
             <article className="project-card" key={project.number}>
               <div className="project-top">
                 <span>PROJECT / {project.number}</span>
-                <span>↗</span>
+                {project.link ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.name} source code on GitHub`}
+                  >
+                    ↗
+                  </a>
+                ) : (
+                  <span>↗</span>
+                )}
               </div>
 
               <div className={`project-graphic graphic-${project.number}`}>
@@ -382,6 +401,31 @@ function App() {
                       <div />
                       <div />
                     </div>
+                  </div>
+                )}
+
+                {project.number === "04" && (
+                  <div className="queue-visual">
+                    <div className="queue-top">
+                      <span>WAITING ROOM</span>
+                      <strong>POS 128</strong>
+                    </div>
+
+                    <div className="queue-seats">
+                      {[
+                        "taken", "", "", "taken", "", "", "held", "",
+                        "", "taken", "", "", "", "taken", "", "",
+                        "", "", "held", "", "taken", "", "", "",
+                      ].map((state, i) => (
+                        <i key={i} className={state} />
+                      ))}
+                    </div>
+
+                    <div className="queue-bar">
+                      <em />
+                    </div>
+
+                    <div className="queue-note">SEAT B7 HELD · 04:52 LEFT</div>
                   </div>
                 )}
 
@@ -408,6 +452,17 @@ function App() {
                   <small key={technology}>{technology}</small>
                 ))}
               </div>
+
+              {project.link && (
+                <a
+                  className="project-link"
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  VIEW CODE &gt;&gt;
+                </a>
+              )}
             </article>
           ))}
         </div>
