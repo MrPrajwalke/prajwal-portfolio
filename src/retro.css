@@ -406,37 +406,6 @@ html[data-retro] .portfolio-hero {
   position: relative;
 }
 
-/* cabinet HUD in the empty half of the hero */
-html[data-retro] .portfolio-hero::after {
-  content: "HI-SCORE  013370\A 1UP  \25CF \25CF \25CF\A STAGE 01 / 09";
-  white-space: pre;
-  position: absolute;
-  right: 8%;
-  top: 120px;
-  padding: 16px 20px;
-  text-align: right;
-  font-family: var(--font-pixel);
-  font-size: 9px;
-  line-height: 2.2;
-  letter-spacing: 0;
-  color: var(--muted);
-  border: var(--px) solid var(--line);
-  background: color-mix(in srgb, var(--panel) 72%, transparent);
-  box-shadow: 6px 6px 0 var(--shadow);
-  pointer-events: none;
-}
-
-html[data-retro="2"] .portfolio-hero::after {
-  border-style: double;
-  border-width: 4px;
-}
-
-@media (max-width: 900px) {
-  html[data-retro] .portfolio-hero::after {
-    display: none;
-  }
-}
-
 html[data-retro] .portfolio-section::after,
 html[data-retro] .footer::before {
   left: 0;
