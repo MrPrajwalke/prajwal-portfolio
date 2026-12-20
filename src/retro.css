@@ -647,6 +647,72 @@ html[data-retro] .dashboard-bottom {
   opacity: 0.6;
 }
 
+html[data-retro] .queue-visual {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+html[data-retro] .queue-top {
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  letter-spacing: 0;
+  color: var(--muted);
+  border-bottom: 2px solid color-mix(in srgb, var(--line) 40%, transparent);
+}
+
+html[data-retro] .queue-top strong {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+html[data-retro] .queue-seats i {
+  border: 2px solid color-mix(in srgb, var(--line) 45%, transparent);
+  background: color-mix(in srgb, var(--line) 12%, transparent);
+}
+
+html[data-retro] .queue-seats i.taken {
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+}
+
+html[data-retro] .queue-seats i.held {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+html[data-retro] .queue-bar {
+  background: color-mix(in srgb, var(--line) 25%, transparent);
+}
+
+html[data-retro] .queue-bar em {
+  background: var(--accent-2);
+}
+
+html[data-retro] .queue-note {
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+html[data-retro] .project-top a:hover,
+html[data-retro] .project-link:hover {
+  color: var(--accent);
+}
+
+html[data-retro] .project-link {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+html[data-retro] .project-link:hover {
+  border-bottom-color: var(--accent);
+}
+
 /* =========================================================
    CERTIFICATES
 ========================================================= */
