@@ -1,0 +1,375 @@
+/* =========================================================
+   PIXEL QUEST — one small corner button + a full-screen
+   arcade overlay. Imported after the retro theme, so it
+   inherits the same palette and pixel type.
+========================================================= */
+
+/* keep the floating button clear of the footer's own line of text */
+html[data-retro] .footer {
+  padding-bottom: 58px;
+}
+
+/* ---------- the corner button ---------- */
+html[data-retro] .pq-launch {
+  position: fixed;
+  right: 16px;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--bg);
+  background: var(--accent);
+  border: var(--px) solid var(--ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--shadow);
+  cursor: pointer;
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+
+html[data-retro] .pq-launch:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+html[data-retro] .pq-launch:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+html[data-retro] .pq-launch-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--accent);
+  background: var(--bg);
+  border: 1px solid var(--ink);
+}
+
+/* ---------- overlay ---------- */
+.pq-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgba(25, 21, 16, 0.8);
+  animation: pq-fade 0.16s steps(3) both;
+}
+
+@keyframes pq-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pq-panel {
+  width: min(940px, 100%);
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  padding: 12px;
+  background: var(--panel, #fffaf0);
+  border: 3px solid var(--ink, #191510);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 var(--shadow, #191510);
+  color: var(--ink, #191510);
+}
+
+.pq-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pq-title {
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 10px;
+  color: var(--ink, #191510);
+}
+
+.pq-stats {
+  margin-left: auto;
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 8px;
+  color: var(--accent, #c1121f);
+}
+
+.pq-close {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 9px;
+  color: var(--bg, #f5edd9);
+  background: var(--ink, #191510);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.pq-close:hover {
+  background: var(--accent, #c1121f);
+}
+
+/* ---------- the game screen ---------- */
+.pq-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #f5edd9;
+  border: 3px solid var(--ink, #191510);
+  touch-action: manipulation;
+}
+
+.pq-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- term card ---------- */
+.pq-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(380px, calc(100% - 24px));
+  padding: 14px;
+  background: var(--panel, #fffaf0);
+  border: 3px solid var(--ink, #191510);
+  box-shadow: 6px 6px 0 var(--accent, #c1121f);
+  cursor: pointer;
+  text-align: left;
+}
+
+.pq-card-tag {
+  display: block;
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 7px;
+  letter-spacing: 0;
+  color: var(--accent, #c1121f);
+  margin-bottom: 8px;
+}
+
+.pq-card-title {
+  display: block;
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink, #191510);
+  margin-bottom: 8px;
+}
+
+.pq-card-body {
+  margin: 0 0 10px;
+  font-family: var(--font-term, "VT323", monospace);
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--ink, #191510);
+}
+
+.pq-card-hint {
+  display: block;
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 6px;
+  color: var(--muted, #5b5241);
+}
+
+/* ---------- stage clear ---------- */
+.pq-win {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  background: rgba(245, 237, 217, 0.94);
+}
+
+.pq-win-tag {
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 12px;
+  color: var(--accent, #c1121f);
+}
+
+.pq-win strong {
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 9px;
+  line-height: 1.8;
+  color: var(--ink, #191510);
+}
+
+.pq-win p {
+  max-width: 320px;
+  margin: 0;
+  font-family: var(--font-term, "VT323", monospace);
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--muted, #5b5241);
+}
+
+.pq-win-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.pq-btn {
+  padding: 10px 12px;
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 8px;
+  color: var(--bg, #f5edd9);
+  background: var(--accent, #c1121f);
+  border: 3px solid var(--ink, #191510);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--shadow, #191510);
+  cursor: pointer;
+}
+
+.pq-btn-ghost {
+  color: var(--ink, #191510);
+  background: var(--panel, #fffaf0);
+}
+
+.pq-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--shadow, #191510);
+}
+
+/* ---------- footer, hints, touch pad ---------- */
+.pq-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.pq-hint {
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 6px;
+  line-height: 1.9;
+  color: var(--muted, #5b5241);
+}
+
+.pq-touch {
+  display: none;
+  margin-left: auto;
+  gap: 8px;
+}
+
+.pq-key {
+  min-width: 52px;
+  height: 44px;
+  padding: 0 10px;
+  font-family: var(--font-pixel, "Press Start 2P", monospace);
+  font-size: 10px;
+  color: var(--ink, #191510);
+  background: var(--panel-2, #fdf3e2);
+  border: 3px solid var(--ink, #191510);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--shadow, #191510);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.pq-key-jump {
+  color: var(--bg, #f5edd9);
+  background: var(--accent, #c1121f);
+}
+
+.pq-key:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--shadow, #191510);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 720px), (pointer: coarse) {
+  .pq-touch {
+    display: flex;
+  }
+
+  .pq-hint,
+  .pq-only-key {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .pq-overlay {
+    padding: 8px;
+  }
+
+  .pq-panel {
+    padding: 8px;
+    box-shadow: 5px 5px 0 var(--shadow, #191510);
+  }
+
+  .pq-title {
+    font-size: 8px;
+  }
+
+  .pq-stats {
+    font-size: 6px;
+  }
+
+  .pq-card {
+    padding: 10px;
+  }
+
+  .pq-card-title {
+    font-size: 11px;
+  }
+
+  .pq-card-body {
+    font-size: 16px;
+  }
+
+  .pq-win-tag {
+    font-size: 10px;
+  }
+
+  .pq-win strong {
+    font-size: 7px;
+  }
+
+  .pq-key {
+    min-width: 46px;
+    height: 40px;
+  }
+
+  html[data-retro] .pq-launch {
+    right: 10px;
+    bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 10px;
+    font-size: 7px;
+  }
+}
+
+@media (max-height: 520px) {
+  .pq-hint {
+    display: none;
+  }
+}
