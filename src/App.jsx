@@ -5,6 +5,7 @@ import "./retro.css"; // retro arcade theme, keep LAST
 import Intro from "./components/Intro";
 import RetroField from "./components/RetroField";
 import SkillOrbit from "./components/SkillOrbit";
+import PixelQuest from "./components/PixelQuest";
 
 // used = where the skill appears in your work ("" = nothing shown; fill it in)
 const skills = [
@@ -612,6 +613,9 @@ function App() {
           <a href="mailto:mrprajwalke@gmail.com">EMAIL ↗</a>
         </div>
       </section>
+
+      {/* Corner button: opens the pixel game */}
+      <PixelQuest />
 
       {/* Footer */}
       <footer className="footer">
